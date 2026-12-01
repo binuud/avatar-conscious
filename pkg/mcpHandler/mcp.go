@@ -140,7 +140,7 @@ func HandleMcpRemoteTool(remoteUrl string, mcpFunction string, inputData string,
 			Arguments: mcpParams,
 		}
 		logrus.Debugf("HandleMcp remote trying to execute mcp command %s->%s ", remoteUrl, mcpFunction)
-		logrus.Debugf("HandleMcp remote trying with params (%v)", params.Arguments)
+		// logrus.Debugf("HandleMcp remote trying with params (%v)", params.Arguments)
 		res, err := session.CallTool(ctx, params)
 		if err != nil {
 			logrus.Errorf("error HandleMcp remote %v", err)

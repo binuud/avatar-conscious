@@ -1,5 +1,7 @@
 package consciousServer
 
+// for handling sensor events
+
 import (
 	"context"
 	"errors"
@@ -57,7 +59,7 @@ func WebsocketHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Channel to coordinate clean connection shutdown between the two loops
 	done := make(chan struct{})
-	logrus.Infof("consciousServer: Handling request %v", r)
+	// logrus.Infof("consciousServer: Handling request %v", r)
 
 	// Loop A: Read from gRPC Stream -> Write to WebSocket Client
 	go func() {
