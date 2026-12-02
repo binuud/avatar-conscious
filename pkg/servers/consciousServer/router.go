@@ -312,6 +312,9 @@ func (r *router) RouteStreamWithToolsRequest(in *protoV1.ContextMesssage, stream
 				out.Response = toolMessage
 
 				r.memory.AppendOutMessage(out)
+				if err := stream.Send(out); err != nil {
+					return err
+				}
 				return nil
 			} else {
 				r.memory.AppendToolMessage(toolMessage, tc.ID)
